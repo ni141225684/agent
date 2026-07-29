@@ -1,0 +1,50 @@
+# DataAgent 配置文件
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "debug"  # debug / release / test
+
+# LLM 大模型配置 (兼容 OpenAI 协议,支持各类模型服务)
+llm:
+  provider: "openai"           # openai / azure / custom
+  api_base: "https://api.openai.com/v1"
+  api_key: "${LLM_API_KEY}"    # 建议通过环境变量注入
+  model: "gpt-4o-mini"
+  temperature: 0.2
+  max_tokens: 4096
+  timeout: 60                 # 秒
+
+# 大数据组件连接配置
+bigdata:
+  spark:
+    master: "spark://localhost:7077"
+    web_ui: "http://localhost:4040"
+    app_name: "DataAgent"
+  flink:
+    jobmanager: "http://localhost:8081"
+    parallelism: 4
+  hive:
+    metastore_uri: "thrift://localhost:9083"
+    warehouse: "/user/hive/warehouse"
+  hdfs:
+    namenode: "hdfs://localhost:9000"
+    user: "dataagent"
+
+# 元数据存储 (内置 SQLite,无需外部依赖)
+storage:
+  driver: "sqlite"
+  dsn: "data/dataagent.db"
+
+# Agent 编排配置
+orchestrator:
+  max_iterations: 10          # 单个任务最大推理轮次
+  max_concurrent: 8           # 并发 Agent 数
+  timeout: 300                # 单任务超时(秒)
+  enable_stream: true         # 启用流式输出
+
+# 日志
+log:
+  level: "info"               # trace/debug/info/warn/error
+  format: "json"              # json / text
+  output: "stdout"            # stdout / file
+  file_path: "logs/dataagent.log"

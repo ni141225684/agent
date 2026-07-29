@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataAgent - 智能大数据开发 Agent 平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #0f1923;
+            color: #e0e6ed;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a2b3c 0%, #0f1923 100%);
+            border-bottom: 1px solid #2a3f5f;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .badge {
+            font-size: 12px;
+            background: #1e3a5f;
+            color: #4facfe;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 400;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 73px);
+        }
+        .sidebar {
+            background: #162234;
+            border-right: 1px solid #2a3f5f;
+            padding: 24px 0;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            color: #6b7c93;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 24px 12px;
+        }
+        .agent-card {
+            padding: 14px 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .agent-card:hover { background: #1a2b3c; }
+        .agent-card.active {
+            background: #1a2b3c;
+            border-left-color: #4facfe;
+        }
+        .agent-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .agent-desc {
+            font-size: 12px;
+            color: #6b7c93;
+            line-height: 1.4;
+        }
+        .agent-tools {
+            font-size: 11px;
+            color: #4facfe;
+            margin-top: 6px;
+        }
+        .main {
+            padding: 32px;
+            overflow-y: auto;
+        }
+        .task-input {
+            background: #1a2b3c;
+            border: 1px solid #2a3f5f;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .task-input label {
+            display: block;
+            font-size: 13px;
+            color: #6b7c93;
+            margin-bottom: 8px;
+        }
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        select, textarea {
+            background: #0f1923;
+            border: 1px solid #2a3f5f;
+            color: #e0e6ed;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        textarea {
+            flex: 1;
+            min-height: 80px;
+            resize: vertical;
+            font-family: "SF Mono", Consolas, monospace;
+        }
+        select { min-width: 180px; }
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00a8ff 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .result-panel {
+            background: #1a2b3c;
+            border: 1px solid #2a3f5f;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .result-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .step {
+            background: #0f1923;
+            border-radius: 8px;
+            padding: 12px 16px;
+            border-left: 3px solid #2a3f5f;
+        }
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .step-num {
+            font-size: 12px;
+            color: #4facfe;
+            font-weight: 600;
+        }
+        .step-action {
+            font-size: 11px;
+            background: #1e3a5f;
+            color: #4facfe;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .step-thought {
+            font-size: 13px;
+            color: #b0bcc8;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        .step-output {
+            font-size: 12px;
+            color: #6b7c93;
+            font-family: "SF Mono", Consolas, monospace;
+            background: #0a1219;
+            padding: 8px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .artifact {
+            background: #0a1219;
+            border: 1px solid #2a3f5f;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .artifact-header {
+            font-size: 13px;
+            color: #00f2fe;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .artifact-content {
+            font-family: "SF Mono", Consolas, monospace;
+            font-size: 13px;
+            color: #b0bcc8;
+            white-space: pre-wrap;
+            background: #060d14;
+            padding: 12px;
+            border-radius: 6px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .metrics {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .metric {
+            background: #0f1923;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #2a3f5f;
+        }
+        .metric-label { font-size: 11px; color: #6b7c93; }
+        .metric-value { font-size: 16px; font-weight: 700; color: #4facfe; }
+        .status { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .status-success { background: #0d2818; color: #00d97e; }
+        .status-running { background: #2b2300; color: #ffcc00; }
+        .status-pending { background: #1a1a2e; color: #8888aa; }
+        .loading { text-align: center; padding: 40px; color: #6b7c93; }
+        .spinner {
+            display: inline-block;
+            width: 32px; height: 32px;
+            border: 3px solid #2a3f5f;
+            border-top-color: #4facfe;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .examples {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .example-tag {
+            font-size: 12px;
+            background: #1e3a5f;
+            color: #4facfe;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .example-tag:hover { background: #2a4a6f; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">D</div>
+            <span>DataAgent</span>
+            <span class="badge">AI x BigData</span>
+        </div>
+        <div style="color:#6b7c93;font-size:13px">智能大数据开发 Agent 平台</div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-title">专业 Agent</div>
+            <div id="agents"></div>
+            <div class="sidebar-title" style="margin-top:24px">最近任务</div>
+            <div id="tasks"></div>
+        </div>
+
+        <div class="main">
+            <div class="task-input">
+                <div class="input-group">
+                    <select id="taskType">
+                        <option value="nl2sql">NL2SQL 自然语言查询</option>
+                        <option value="etl">ETL 数据管道生成</option>
+                        <option value="quality">数据质量检测</option>
+                        <option value="ops">DataOps 运维监控</option>
+                    </select>
+                    <textarea id="taskInput" placeholder="输入你的数据需求... 例如:查询过去7天各品类的订单总额"></textarea>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div class="examples" id="examples"></div>
+                    <button class="btn" id="submitBtn" onclick="submitTask()">提交任务</button>
+                </div>
+            </div>
+
+            <div class="result-panel">
+                <div class="result-title">
+                    <span>执行结果</span>
+                    <span id="resultStatus"></span>
+                </div>
+                <div id="resultContent">
+                    <div class="loading" style="color:#6b7c93">提交任务后,Agent 将通过 ReAct 模式自动推理并调用大数据组件工具完成任务</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = '/api/v1';
+        let agents = [];
+
+        // 加载 Agent 列表
+        async function loadAgents() {
+            const res = await fetch(`${API}/agents`);
+            const data = await res.json();
+            agents = data.agents || [];
+            const el = document.getElementById('agents');
+            el.innerHTML = agents.map((a, i) => `
+                <div class="agent-card ${i===0?'active':''}" onclick="selectAgent(${i})">
+                    <div class="agent-name">${a.name}</div>
+                    <div class="agent-desc">${a.description}</div>
+                    <div class="agent-tools">工具数: ${a.tools}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectAgent(i) {
+            document.querySelectorAll('.agent-card').forEach((el, idx) => {
+                el.classList.toggle('active', idx === i);
+            });
+            const typeMap = ['nl2sql','etl','quality','ops'];
+            document.getElementById('taskType').value = typeMap[i] || 'nl2sql';
+            updateExamples();
+        }
+
+        // 加载任务列表
+        async function loadTasks() {
+            try {
+                const res = await fetch(`${API}/tasks`);
+                const data = await res.json();
+                const el = document.getElementById('tasks');
+                const tasks = data.tasks || [];
+                el.innerHTML = tasks.slice(0, 10).map(t => `
+                    <div class="agent-card" onclick="viewTask('${t.id}')">
+                        <div class="agent-name" style="font-size:13px">${t.type}</div>
+                        <div class="agent-desc">${t.input.substring(0,30)}...</div>
+                    </div>
+                `).join('') || '<div style="padding:0 24px;color:#6b7c93;font-size:12px">暂无任务</div>';
+            } catch(e) {}
+        }
+
+        const exampleMap = {
+            nl2sql: [
+                '查询过去7天各品类的订单总额',
+                '统计每个用户的最近一次访问时间',
+                '找出订单金额最高的前10个用户'
+            ],
+            etl: [
+                '生成从ODS用户日志到DWD用户行为明细的ETL管道',
+                '构建实时用户画像的Spark批处理任务'
+            ],
+            quality: [
+                '检查ods_user_log表的完整性',
+                '检测dwd_order_detail表数据准确性'
+            ],
+            ops: [
+                '查看所有Flink流任务运行状态',
+                '检查大数据作业是否有异常'
+            ]
+        };
+
+        function updateExamples() {
+            const type = document.getElementById('taskType').value;
+            const examples = exampleMap[type] || [];
+            document.getElementById('examples').innerHTML = examples.map(e =>
+                `<span class="example-tag" onclick="useExample('${e.replace(/'/g,"\\'")}')">${e}</span>`
+            ).join('');
+        }
+
+        function useExample(text) {
+            document.getElementById('taskInput').value = text;
+        }
+
+        document.getElementById('taskType').addEventListener('change', updateExamples);
+
+        // 提交任务
+        async function submitTask() {
+            const type = document.getElementById('taskType').value;
+            const input = document.getElementById('taskInput').value.trim();
+            if (!input) return;
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = '执行中...';
+
+            const el = document.getElementById('resultContent');
+            el.innerHTML = '<div class="loading"><div class="spinner"></div><div>Agent 正在推理与执行...</div></div>';
+            document.getElementById('resultStatus').innerHTML = '<span class="status status-running">RUNNING</span>';
+
+            try {
+                const res = await fetch(`${API}/tasks`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({type, input})
+                });
+                const data = await res.json();
+
+                if (data.code === 0) {
+                    renderResult(data.result);
+                } else {
+                    el.innerHTML = `<div style="color:#ff6b6b">${data.error || '执行失败'}</div>`;
+                    document.getElementById('resultStatus').innerHTML = '<span class="status status-pending">FAILED</span>';
+                }
+            } catch(e) {
+                el.innerHTML = `<div style="color:#ff6b6b">请求失败: ${e.message}</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '提交任务';
+                loadTasks();
+            }
+        }
+
+        function renderResult(result) {
+            const el = document.getElementById('resultContent');
+            document.getElementById('resultStatus').innerHTML = '<span class="status status-success">SUCCESS</span>';
+
+            let html = '';
+
+            // 推理步骤
+            if (result.steps && result.steps.length) {
+                html += '<div class="steps">';
+                result.steps.forEach(s => {
+                    html += `
+                        <div class="step">
+                            <div class="step-header">
+                                <span class="step-num">Step ${s.step}</span>
+                                ${s.action ? `<span class="step-action">${s.action}</span>` : ''}
+                            </div>
+                            <div class="step-thought">${s.thought || ''}</div>
+                            ${s.tool_output ? `<div class="step-output">${s.tool_output}</div>` : ''}
+                        </div>`;
+                });
+                html += '</div>';
+            }
+
+            // 最终输出
+            if (result.output) {
+                html += `<div class="step-thought" style="padding:12px;background:#0a1219;border-radius:8px"><strong>Agent 结论:</strong> ${result.output}</div>`;
+            }
+
+            // 产物
+            if (result.artifacts && result.artifacts.length) {
+                result.artifacts.forEach(a => {
+                    html += `
+                        <div class="artifact">
+                            <div class="artifact-header">📦 ${a.name} (${a.type})</div>
+                            <div class="artifact-content">${a.content}</div>
+                        </div>`;
+                });
+            }
+
+            // 指标
+            if (result.metrics) {
+                html += '<div class="metrics">';
+                for (const [k, v] of Object.entries(result.metrics)) {
+                    html += `<div class="metric"><div class="metric-label">${k}</div><div class="metric-value">${v}</div></div>`;
+                }
+                html += '</div>';
+            }
+
+            el.innerHTML = html || '<div class="loading">无返回内容</div>';
+        }
+
+        async function viewTask(id) {
+            const res = await fetch(`${API}/tasks/${id}/result`);
+            const data = await res.json();
+            if (data.result) renderResult(data.result);
+        }
+
+        // 初始化
+        loadAgents();
+        loadTasks();
+        updateExamples();
+    </script>
+</body>
+</html>

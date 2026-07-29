@@ -1,0 +1,42 @@
+# Binaries
+bin/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime
+*.log
+logs/
+data/
+tmp/
+*.db
+*.sqlite
+
+# Config with secrets
+configs/local.yaml
+.env
+.env.local
+
+# Build
+build/
+release/
