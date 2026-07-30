@@ -54,10 +54,10 @@ type StepTrace struct {
 
 // Message LLM 对话消息
 type Message struct {
-	Role    string `json:"role"` // system / user / assistant / tool
-	Content string `json:"content"`
-	ToolCalls []ToolCall `json:"tool_calls,omitempty"`
-	ToolCallID string `json:"tool_call_id,omitempty"`
+	Role       string     `json:"role"` // system / user / assistant / tool
+	Content    string     `json:"content"`
+	ToolCalls  []ToolCall `json:"tool_calls,omitempty"`
+	ToolCallID string     `json:"tool_call_id,omitempty"`
 }
 
 // ToolCall 函数调用
@@ -74,17 +74,17 @@ type FunctionCall struct {
 
 // Tool Agent 可调用的工具定义
 type Tool struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
+	Name        string                 `json:"name"`
+	Description string                 `json:"description"`
 	Parameters  map[string]interface{} `json:"parameters"`
 }
 
 // TableSchema 数据表 schema 元信息
 type TableSchema struct {
-	Database  string       `json:"database"`
-	Table     string       `json:"table"`
-	Columns   []ColumnDef  `json:"columns"`
-	Comment   string       `json:"comment,omitempty"`
+	Database string      `json:"database"`
+	Table    string      `json:"table"`
+	Columns  []ColumnDef `json:"columns"`
+	Comment  string      `json:"comment,omitempty"`
 }
 
 type ColumnDef struct {

@@ -32,7 +32,7 @@ type Connector interface {
 
 // FileInfo 描述文件或目录的元信息
 type FileInfo struct {
-	Name    string    `json:"name"`     // 名称(不含路径前缀)
+	Name    string    `json:"name"` // 名称(不含路径前缀)
 	IsDir   bool      `json:"is_dir"`
 	Size    int64     `json:"size"`     // 字节数,目录为 0
 	ModTime time.Time `json:"mod_time"` // 最后修改时间
@@ -40,9 +40,9 @@ type FileInfo struct {
 
 // fsEntry 内存文件系统节点
 type fsEntry struct {
-	name    string
-	isDir   bool
-	content []byte
+	name     string
+	isDir    bool
+	content  []byte
 	children map[string]*fsEntry
 	modTime  time.Time
 }

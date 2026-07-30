@@ -17,10 +17,10 @@ import (
 // 对数仓中的表进行质量检测,生成质量报告并输出质量评分
 //
 // 工作流程:
-//   1. 调用 check_table_schema 获取目标表的字段定义
-//   2. 基于 schema 调用 run_quality_check 执行多维度质量检测
-//   3. 汇总检测结果生成质量报告 JSON
-//   4. 输出质量评分与是否通过的结论
+//  1. 调用 check_table_schema 获取目标表的字段定义
+//  2. 基于 schema 调用 run_quality_check 执行多维度质量检测
+//  3. 汇总检测结果生成质量报告 JSON
+//  4. 输出质量评分与是否通过的结论
 type QualityAgent struct {
 	*agent.BaseAgent
 	hive    hive.Connector
@@ -207,37 +207,37 @@ func buildQualityReport(tableName, checkType string) map[string]interface{} {
 		}
 	case "accuracy":
 		return map[string]interface{}{
-			"table_name":       tableName,
-			"check_type":       "accuracy",
-			"accuracy_rate":    0.9921,
-			"invalid_count":    812,
-			"total_rows":       10248576,
-			"pass":             true,
-			"rules_checked":    5,
-			"rules_passed":     5,
-			"message":          "字段准确性检测通过,所有业务规则均通过校验",
+			"table_name":    tableName,
+			"check_type":    "accuracy",
+			"accuracy_rate": 0.9921,
+			"invalid_count": 812,
+			"total_rows":    10248576,
+			"pass":          true,
+			"rules_checked": 5,
+			"rules_passed":  5,
+			"message":       "字段准确性检测通过,所有业务规则均通过校验",
 		}
 	case "timeliness":
 		return map[string]interface{}{
-			"table_name":      tableName,
-			"check_type":      "timeliness",
+			"table_name":       tableName,
+			"check_type":       "timeliness",
 			"latest_partition": "2024-01-15",
-			"expected_date":   "2024-01-15",
-			"delay_hours":     0.5,
-			"sla_hours":       4,
-			"pass":            true,
-			"message":         "及时性检测通过,数据产出延迟在 SLA 内",
+			"expected_date":    "2024-01-15",
+			"delay_hours":      0.5,
+			"sla_hours":        4,
+			"pass":             true,
+			"message":          "及时性检测通过,数据产出延迟在 SLA 内",
 		}
 	case "consistency":
 		return map[string]interface{}{
-			"table_name":         tableName,
-			"check_type":         "consistency",
-			"cross_table_diff":   32,
-			"total_rows":         10248576,
-			"consistency_rate":   0.9999,
-			"pass":               true,
-			"referenced_table":   "dwd.dwd_order_detail",
-			"message":            "一致性检测通过,跨表口径差异在可接受范围",
+			"table_name":       tableName,
+			"check_type":       "consistency",
+			"cross_table_diff": 32,
+			"total_rows":       10248576,
+			"consistency_rate": 0.9999,
+			"pass":             true,
+			"referenced_table": "dwd.dwd_order_detail",
+			"message":          "一致性检测通过,跨表口径差异在可接受范围",
 		}
 	default:
 		return map[string]interface{}{

@@ -16,11 +16,11 @@ import (
 // 负责任务路由、Agent 调度、并发控制与生命周期管理
 // 这是数据驱动落地理念的核心: 将用户自然语言意图自动分发到专业 Agent 执行
 type Orchestrator struct {
-	agents       map[string]Agent
-	storage      TaskStore
-	cfg          config.OrchestratorConfig
-	log          *logrus.Entry
-	mu           sync.RWMutex
+	agents  map[string]Agent
+	storage TaskStore
+	cfg     config.OrchestratorConfig
+	log     *logrus.Entry
+	mu      sync.RWMutex
 }
 
 // TaskStore 任务持久化接口

@@ -18,10 +18,10 @@ import (
 // 处理失败作业,保障数据产出的 SLA,并对流水线进行自动自愈
 //
 // 工作流程:
-//   1. 调用 list_flink_jobs 列出 Flink 集群上的所有流式作业
-//   2. 对异常作业调用 get_flink_job_status / get_spark_job_status 查询详细状态
-//   3. 分析作业失败原因,给出恢复或重试建议
-//   4. 汇总监控数据生成运维报告
+//  1. 调用 list_flink_jobs 列出 Flink 集群上的所有流式作业
+//  2. 对异常作业调用 get_flink_job_status / get_spark_job_status 查询详细状态
+//  3. 分析作业失败原因,给出恢复或重试建议
+//  4. 汇总监控数据生成运维报告
 type OpsAgent struct {
 	*agent.BaseAgent
 	flink   flink.Connector

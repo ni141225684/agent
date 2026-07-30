@@ -45,7 +45,7 @@ type JobStatus struct {
 	JobID    string  `json:"job_id"`
 	State    string  `json:"state"`    // RUNNING / SUCCESS / FAILED / KILLED
 	Progress float64 `json:"progress"` // 0.0 ~ 1.0
-	Duration int64   `json:"duration"`  // 已运行时长(毫秒)
+	Duration int64   `json:"duration"` // 已运行时长(毫秒)
 }
 
 // 作业状态常量,对齐 Spark REST API 描述
@@ -59,9 +59,9 @@ const (
 
 // jobEntry 内存中记录的作业状态
 type jobEntry struct {
-	status    JobStatus
-	submitTs  time.Time
-	transTs   time.Time // 进入 RUNNING 的时间戳,用于模拟状态迁移
+	status   JobStatus
+	submitTs time.Time
+	transTs  time.Time // 进入 RUNNING 的时间戳,用于模拟状态迁移
 }
 
 // MockConnector 模拟 Spark 集群行为:提交后短暂保持 RUNNING,
@@ -108,7 +108,7 @@ func (m *MockConnector) SubmitJob(ctx context.Context, req SubmitJobRequest) (*J
 	m.log.WithFields(logrus.Fields{
 		"job_id":     jobID,
 		"app_name":   req.AppName,
-		"main_class":  req.MainClass,
+		"main_class": req.MainClass,
 		"args":       req.Args,
 	}).Info("Spark 作业已提交")
 

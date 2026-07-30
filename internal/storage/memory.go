@@ -14,11 +14,11 @@ import (
 // MemoryStore 基于内存的任务存储,支持持久化到 JSON 文件
 // 采用纯 Go 实现,无 CGO 依赖,适合 Windows 环境直接部署运行
 type MemoryStore struct {
-	tasks   map[string]*types.Task
-	results map[string]*types.TaskResult
-	mu      sync.RWMutex
+	tasks    map[string]*types.Task
+	results  map[string]*types.TaskResult
+	mu       sync.RWMutex
 	filePath string
-	log     *logrus.Entry
+	log      *logrus.Entry
 }
 
 // NewMemoryStore 创建内存存储,filePath 为空则不持久化

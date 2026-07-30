@@ -19,10 +19,10 @@ import (
 // 这是数据中台建设的核心场景: 将 ODS 原始数据加工为 DWD 明细层与 ADS 应用层数据
 //
 // 工作流程:
-//   1. 理解用户对数据处理需求的自然语言描述
-//   2. 调用 generate_pipeline_code 生成 Spark SQL + PySpark 流水线代码
-//   3. 通过 list_hdfs_dir 检查输入/输出数据是否就绪
-//   4. 调用 submit_spark_job 将生成的作业提交至 Spark 集群执行
+//  1. 理解用户对数据处理需求的自然语言描述
+//  2. 调用 generate_pipeline_code 生成 Spark SQL + PySpark 流水线代码
+//  3. 通过 list_hdfs_dir 检查输入/输出数据是否就绪
+//  4. 调用 submit_spark_job 将生成的作业提交至 Spark 集群执行
 type ETLAgent struct {
 	*agent.BaseAgent
 	spark   spark.Connector

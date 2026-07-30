@@ -17,14 +17,14 @@ import (
 // 这是 AI 赋能数据驱动落地的典型场景: 降低数据使用门槛,让非技术人员也能自助分析数据
 //
 // 工作流程:
-//   1. 解析用户自然语言意图
-//   2. 调用 Hive 元数据工具获取可用表结构
-//   3. 基于 schema 生成符合语法的 SQL
-//   4. 执行 SQL 并返回结果
+//  1. 解析用户自然语言意图
+//  2. 调用 Hive 元数据工具获取可用表结构
+//  3. 基于 schema 生成符合语法的 SQL
+//  4. 执行 SQL 并返回结果
 type NL2SQLAgent struct {
 	*agent.BaseAgent
-	hive       hive.Connector
-	maxIter    int
+	hive    hive.Connector
+	maxIter int
 }
 
 // New 创建 NL2SQL Agent,注入 LLM 客户端与 Hive 连接器
@@ -129,14 +129,14 @@ func (a *NL2SQLAgent) Execute(ctx context.Context, task *types.Task) (*types.Tas
 		if step.Action == "execute_sql" {
 			result.Artifacts = append(result.Artifacts, types.Artifact{
 				Type:     "sql",
-				Name:      "generated_query.sql",
+				Name:     "generated_query.sql",
 				Content:  extractSQL(step.ToolInput),
 				Language: "sql",
 			})
 			result.Metrics = map[string]interface{}{
-				"sql_executed":      true,
-				"result_rows":       countRows(step.ToolOutput),
-				"total_steps":       len(result.Steps),
+				"sql_executed": true,
+				"result_rows":  countRows(step.ToolOutput),
+				"total_steps":  len(result.Steps),
 			}
 			break
 		}

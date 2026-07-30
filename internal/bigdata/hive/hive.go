@@ -30,8 +30,8 @@ type Connector interface {
 
 // QueryResult 表示 HiveQL 查询结果,以字符串矩阵形式返回,兼容不同数据类型
 type QueryResult struct {
-	Columns []string     `json:"columns"`
-	Rows    [][]string   `json:"rows"`
+	Columns []string      `json:"columns"`
+	Rows    [][]string    `json:"rows"`
 	Latency time.Duration `json:"latency"`
 }
 

@@ -30,15 +30,15 @@ type Connector interface {
 
 // SubmitJobRequest 描述 Flink 作业提交请求
 type SubmitJobRequest struct {
-	JarID       string `json:"jar_id"`        // 已上传至 JobManager 的 JAR ID
-	ProgramArgs string `json:"program_args"`  // 程序入口参数
-	Parallelism int    `json:"parallelism"`   // 作业并行度,0 表示使用集群默认值
+	JarID       string `json:"jar_id"`       // 已上传至 JobManager 的 JAR ID
+	ProgramArgs string `json:"program_args"` // 程序入口参数
+	Parallelism int    `json:"parallelism"`  // 作业并行度,0 表示使用集群默认值
 }
 
 // JobResult 表示作业提交结果
 type JobResult struct {
-	JobID  string `json:"job_id"`  // Flink 返回的 32 位十六进制 JobID
-	State string `json:"state"`   // 通常为 INITIALIZING / RESTARTING / RUNNING
+	JobID string `json:"job_id"` // Flink 返回的 32 位十六进制 JobID
+	State string `json:"state"`  // 通常为 INITIALIZING / RESTARTING / RUNNING
 }
 
 // JobStatus 描述作业运行状态
@@ -61,7 +61,7 @@ const (
 	StateInitializing = "INITIALIZING"
 	StateCreated      = "CREATED"
 	StateRunning      = "RUNNING"
-	StateFailing       = "FAILING"
+	StateFailing      = "FAILING"
 	StateFailed       = "FAILED"
 	StateCanceled     = "CANCELED"
 	StateFinished     = "FINISHED"
@@ -77,10 +77,10 @@ type jobEntry struct {
 // MockConnector 模拟 Flink 集群行为,内置若干典型流式作业样例,
 // 提交后短暂保持 INITIALIZING 后进入 RUNNING 状态。
 type MockConnector struct {
-	cfg   config.FlinkConfig
-	jobs  map[string]*jobEntry
-	log   *logrus.Entry
-	mu    sync.RWMutex
+	cfg     config.FlinkConfig
+	jobs    map[string]*jobEntry
+	log     *logrus.Entry
+	mu      sync.RWMutex
 	counter int64
 }
 
@@ -160,8 +160,8 @@ func (m *MockConnector) SubmitJob(ctx context.Context, req SubmitJobRequest) (*J
 	}).Info("Flink 作业已提交")
 
 	return &JobResult{
-		JobID:  jobID,
-		State:  StateInitializing,
+		JobID: jobID,
+		State: StateInitializing,
 	}, nil
 }
 
